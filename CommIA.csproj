@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net10.0-android</TargetFrameworks>
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>CommIA</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Enable XAML source generation for faster build times and improved performance.
+		     This generates C# code from XAML at compile time instead of runtime inflation.
+		     To disable, remove this line.
+		     For individual files, you can override by setting Inflator metadata:
+		       <MauiXaml Update="MyPage.xaml" Inflator="Default" /> (reverts to defaults: Runtime for Debug, XamlC for Release)
+		       <MauiXaml Update="MyPage.xaml" Inflator="Runtime" /> (force runtime inflation) -->
+		<MauiXamlInflator>SourceGen</MauiXamlInflator>
+
+		<!-- Display name -->
+		<ApplicationTitle>TeTe</ApplicationTitle>
+
+		<!-- App Identifier. No se cambia: Android la trataría como otra app y se perderían los pictos. -->
+		<ApplicationId>com.mbarranco.commia</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>0.9.1</ApplicationDisplayVersion>
+		<!-- El de arriba es el que se ve; la 1.0 será la primera consolidada. Este tiene que subir siempre: Android no instala uno menor. -->
+		<ApplicationVersion>70</ApplicationVersion>
+
+		<!-- Android 7 (API 24) es el mínimo que admite el motor que quita el fondo. -->
+		<SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<AndroidPackageFormats>apk</AndroidPackageFormats>
+		<!-- Precompila las bibliotecas de una en una: en paralelo, el compilador falla a veces. -->
+		<_DisableParallelAot>true</_DisableParallelAot>
+	</PropertyGroup>
+
+	<!-- Versión para Google Play: sin SMS ni ubicación, que allí necesitan un permiso especial. Ver scripts\build-play.ps1 -->
+	<PropertyGroup Condition="'$(Tienda)' == 'true'">
+		<DefineConstants>$(DefineConstants);TIENDA</DefineConstants>
+		<AndroidPackageFormats>aab</AndroidPackageFormats>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#1F4E79" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#1F4E79" BaseSize="256,256" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="Plugin.Maui.Audio" Version="5.1.0" />
+		<PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+		<PackageReference Include="SkiaSharp" Version="4.159.0" />
+	</ItemGroup>
+
+	<!-- Restos de versiones anteriores: si quedan en la carpeta, se ignoran.
+	     Este bloque se puede quitar cuando se hayan borrado. -->
+	<ItemGroup>
+		<Compile Remove="Modelos\**;Datos\**;Intercambio\**;Imagenes\**;Sonido\**;Sistema\**;Paginas\**" />
+		<Compile Remove="Platforms\Android\Documento.cs;Platforms\Android\SonidoAndroid.cs" />
+		<Compile Remove="AlmacenTarjetas.cs;Arasaac.cs;CopiaSeguridad.cs;Dispositivo.cs;ExportadorAsterics.cs;Fijacion.cs;Grabadora.cs;Idioma.cs;ImagenFrase.cs;ImportadorAsterics.cs;MainPage.Frase.cs;MainPage.xaml.cs;Margenes.cs;PadresPage.Arasaac.cs;PadresPage.Crear.cs;PadresPage.Cuadriculas.cs;PadresPage.Editor.cs;PadresPage.Elegir.cs;PadresPage.Manual.cs;PadresPage.Sincronizar.cs;PadresPage.Voces.cs;PadresPage.cs;Paleta.cs;QuitarFondo.cs;Sincronizacion.cs;Tablero.cs;Tarjeta.cs;Unificador.cs;Volumen.cs;Voz.cs" />
+		<MauiXaml Remove="MainPage.xaml;Paginas\**" />
+		<MauiAsset Remove="Resources\Raw\idioma_*.json" />
+	</ItemGroup>
+
+</Project>

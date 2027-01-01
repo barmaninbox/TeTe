@@ -1,0 +1,26 @@
+# Compilación y Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.binlog
+
+# Aplicaciones generadas
+*.apk
+*.aab
+*.idsig
+
+# Firma de Android: no debe publicarse nunca
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# Datos de personas reales: tableros, fotos, voces y copias
+*.grd
+*.zip
+foto_*
+voz_*
+tarjetas.json
+tableros.json
